@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Doctors · ClinicCare{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Doctors & schedules</h4>
+  <a class="btn btn-dark" href="{{ url_for('admin.new_doctor') }}">Add doctor</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>ID</th><th>Doctor</th><th>Specialization</th><th>Qualification</th><th>Room</th><th>Fee</th><th>Weekly schedule</th></tr></thead>
+        <tbody>
+        {% for d in doctors %}
+          <tr>
+            <td>{{ d.doctor_id }}</td>
+            <td>Dr. {{ d.name }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.qualification or '—' }}</td>
+            <td>{{ d.room_no or '—' }}</td>
+            <td>{{ d.consultation_fee|inr }}</td>
+            <td>
+              {% if d.schedules %}
+                <div class="d-flex flex-wrap gap-1">
+                {% for s in d.schedules|sort(attribute='day_of_week') %}
+                  <span class="badge text-bg-light border">{{ s.day_of_week }} {{ s.start_time.strftime('%H:%M') }}–{{ s.end_time.strftime('%H:%M') }}</span>
+                {% endfor %}
+                </div>
+              {% else %}
+                <span class="muted small">No schedule</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted">No doctors yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

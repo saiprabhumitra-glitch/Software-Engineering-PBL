@@ -1,0 +1,5 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+
+# Optional: install PyMySQL only if you switch the DATABASE_URL to MySQL 8.0
+# PyMySQL>=1.1

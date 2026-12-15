@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Add doctor · ClinicCare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <h5 class="mb-1">Add doctor</h5>
+        <p class="muted mb-4">Create the doctor account and define one weekly consultation block for the selected days.</p>
+        <form method="post" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Full name</label>
+            <input class="form-control" name="name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Specialization</label>
+            <input class="form-control" name="specialization" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Qualification</label>
+            <input class="form-control" name="qualification" placeholder="e.g. MBBS, MD">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Registration number</label>
+            <input class="form-control" name="registration_no" placeholder="Auto-generated if blank">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Consultation fee</label>
+            <input class="form-control" type="number" step="0.01" name="consultation_fee" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Room number</label>
+            <input class="form-control" name="room_no" placeholder="e.g. R-04">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">E-mail</label>
+            <input class="form-control" type="email" name="email">
+          </div>
+
+          <div class="col-12"><hr class="my-1"></div>
+
+          <div class="col-12">
+            <label class="form-label">Consultation days</label>
+            <div class="d-flex flex-wrap gap-3">
+              {% for day in days %}
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="days" value="{{ day }}" id="day-{{ day }}"
+                         {% if day not in ('Sun',) %}checked{% endif %}>
+                  <label class="form-check-label" for="day-{{ day }}">{{ day }}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Start time</label>
+            <input class="form-control" type="time" name="start_time" value="09:00" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">End time</label>
+            <input class="form-control" type="time" name="end_time" value="13:00" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Slot duration (min)</label>
+            <input class="form-control" type="number" name="slot_minutes" value="15" min="5" max="60">
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <div class="muted small">Example: 09:00–13:00 with 15-minute slots gives 16 slots per day.</div>
+          </div>
+
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-dark" type="submit">Save doctor</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('admin.doctors') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

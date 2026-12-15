@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Register patient · ClinicCare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body p-4">
+        <h5 class="mb-1">Register patient</h5>
+        <p class="muted mb-4">A unique Patient ID is generated automatically. The mobile number must be unique.</p>
+        <form method="post" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Full name</label>
+            <input class="form-control" name="name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Mobile number</label>
+            <input class="form-control" name="mobile" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Date of birth</label>
+            <input class="form-control" type="date" name="date_of_birth">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Gender</label>
+            <select class="form-select" name="gender">
+              <option value="">Prefer not to say</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Address (optional)</label>
+            <input class="form-control" name="address">
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-dark" type="submit">Save patient</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('reception.patients') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

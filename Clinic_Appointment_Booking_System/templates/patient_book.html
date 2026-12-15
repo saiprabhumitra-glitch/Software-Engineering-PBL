@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Book appointment · ClinicCare{% endblock %}
+{% block content %}
+<h4 class="mb-3">{% if reschedule_appt is defined and reschedule_appt %}Reschedule appointment {{ reschedule_appt.appointment_id }}{% else %}Book an appointment{% endif %}</h4>
+
+{% if reschedule_appt is defined and reschedule_appt %}
+  <div class="alert alert-info">
+    Current slot: Dr. {{ reschedule_appt.doctor.name }} on {{ reschedule_appt.appt_date.strftime('%d %b %Y') }} at {{ reschedule_appt.slot_time|h12 }}.
+    Choose a new date and slot below.
+  </div>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form class="row g-3 align-items-end" method="get" action="{{ form_action }}">
+      {% if not (reschedule_appt is defined and reschedule_appt) %}
+      <div class="col-md-4">
+        <label class="form-label">Doctor or specialization</label>
+        <input class="form-control" name="q" value="{{ q }}" placeholder="e.g. Cardiology">
+      </div>
+      {% endif %}
+      <div class="col-md-4">
+        <label class="form-label">Doctor</label>
+        <select class="form-select" name="doctor_id" required>
+          <option value="">Select a doctor</option>
+          {% for d in doctors %}
+            <option value="{{ d.doctor_id }}" {% if selected_doctor and d.doctor_id == selected_doctor.doctor_id %}selected{% endif %}>
+              Dr. {{ d.name }} — {{ d.specialization }} ({{ d.consultation_fee|inr }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Date</label>
+        <input class="form-control" type="date" name="date" required
+               value="{{ selected_date.strftime('%Y-%m-%d') if selected_date else '' }}">
+      </div>
+      <div class="col-md-1 d-grid">
+        <button class="btn btn-dark" type="submit">Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if selected_doctor and selected_date %}
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <div class="stat-label">Free slots</div>
+          <div>Dr. {{ selected_doctor.name }} · {{ selected_doctor.specialization }}</div>
+        </div>
+        <div class="muted small">{{ selected_date.strftime('%A, %d %b %Y') }}</div>
+      </div>
+      {% if slots %}
+        <div class="d-flex flex-wrap gap-2">
+          {% for slot in slots %}
+            {% if slot.free %}
+              <form method="post" action="{{ form_action }}">
+                <input type="hidden" name="doctor_id" value="{{ selected_doctor.doctor_id }}">
+                <input type="hidden" name="date" value="{{ selected_date.strftime('%Y-%m-%d') }}">
+                <input type="hidden" name="slot_time" value="{{ slot.time.strftime('%H:%M') }}">
+                {% if reschedule_appt is defined and reschedule_appt %}
+                <input type="hidden" name="appointment_id" value="{{ reschedule_appt.appointment_id }}">
+                {% endif %}
+                <button class="btn btn-outline-success slot" type="submit">{{ slot.label }}</button>
+              </form>
+            {% else %}
+              <button class="btn btn-outline-secondary slot taken" disabled>{{ slot.label }}</button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted mb-0">This doctor has no consultation schedule on the selected day.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

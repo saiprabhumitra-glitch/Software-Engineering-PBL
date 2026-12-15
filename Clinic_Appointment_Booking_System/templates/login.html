@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Clinic Appointment Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 72vh;">
+  <div class="col-md-6 col-lg-5">
+    <div class="card p-4">
+      <h4 class="mb-1">Clinic Appointment Booking System</h4>
+      <p class="muted mb-4">Sign in to continue to your dashboard.</p>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">User ID</label>
+          <input class="form-control" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input class="form-control" type="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-dark w-100" type="submit">Sign in</button>
+      </form>
+    </div>
+
+    <div class="card mt-3 p-3">
+      <div class="stat-label mb-2">Demo accounts</div>
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Role</th><th>User ID</th><th>Password</th></tr></thead>
+        <tbody>
+          <tr><td>Administrator</td><td><code>admin</code></td><td><code>admin@123</code></td></tr>
+          <tr><td>Receptionist</td><td><code>reception</code></td><td><code>reception@123</code></td></tr>
+          <tr><td>Doctor</td><td><code>dr.arun.sharma</code></td><td><code>doctor@123</code></td></tr>
+          <tr><td>Patient</td><td><code>ravi</code></td><td><code>patient@123</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
